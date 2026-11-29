@@ -1,40 +1,39 @@
-import java.util.Scanner;
-public class Main {
-    public static void main(String[] args) {
 
-        Menu menu = new Menu();
-        Scanner sc = new Scanner(System.in);
+public class Main {
+
+    public static void main(String[] args) {
 
         String usuarioCorreto = "Richard67";
         String senhaCorreta = "R6767";
 
-        int tentativas = 0;
-        boolean logado = false;
+        boolean login = false;
 
-        while (tentativas < 3) {
-            System.out.println("Digite o usuário: ");
-            String usuario = sc.nextLine();
+        for (int tentativas = 3; tentativas > 0 && !login; tentativas--) {
 
-            System.out.println("Digite a senha: ");
-            String senha = sc.nextLine();
+            System.out.print("Usuário: ");
+            String usuario = Impressora.input.nextLine();
+
+            System.out.print("Senha: ");
+            String senha = Impressora.input.nextLine();
 
             if (usuario.equals(usuarioCorreto) && senha.equals(senhaCorreta)) {
-                logado = true;
-                menu.menuImpressora();
-                break;
+                login = true;
+                System.out.println("Login feito com sucesso!");
             } else {
-                tentativas++;
-                int restantes = 3 - tentativas;
-
-                if (restantes > 0) {
-                    System.out.println("Usuário ou senha incorretos! Tentativas restantes: " + restantes);
-                }
+                System.out.println("Usuário ou senha incorretos.");
+                System.out.println("Tentativas restantes: " + (tentativas - 1));
             }
         }
 
-        if (!logado) {
-            System.out.println("Acesso bloqueado! Você excedeu o limite de 3 tentativas.");
+        if (login) {
+            try {
+                Menu.menuImpressora();
+            } catch (Exception e) {
+                System.out.println("Erro ao executar o menu: " + e.getMessage());
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("Tentativas esgotadas. Saindo...");
         }
-
     }
 }
